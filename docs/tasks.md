@@ -10,7 +10,7 @@
 - [x] 4 Next.jsのプロジェクトを作る（TypeScript、Tailwind CSS、shadcn/ui）
   - [x] プロジェクト作成、GitHubへの最初の送信
   - [x] shadcn/uiを入れ、Buttonを表示する
-- [ ] 5 APIのフォルダをController・Service・Repositoryに分ける
+- [x] 5 APIのフォルダをController・Service・Repositoryに分ける
   - Controller：リクエストを受け取り、結果を返す。Service：処理の中身。Repository：データベースとのやりとり
 - [ ] 6 ESLint＋Prettierを入れる（ESLintは導入済み。Prettierを足し、2つがぶつからないようにする）
 - [ ] 7 MySQLとPrismaをつなぎ、最初のマイグレーションを作る（開発用のMySQLはDockerで動かす。マイグレーションはGitで管理）
