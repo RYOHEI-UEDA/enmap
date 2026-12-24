@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Prismaが自動で作るコード
+    "src/generated/**",
   ]),
 ]);
 

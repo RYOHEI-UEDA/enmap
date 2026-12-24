@@ -5,6 +5,7 @@ build/
 coverage/
 next-env.d.ts
 package-lock.json
+src/generated/
 
 # 資料は手で整える
 *.md
