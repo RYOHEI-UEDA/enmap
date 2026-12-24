@@ -40,5 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# prisma (generated client)
+/src/generated/
+
 # claude code (personal notes)
 CLAUDE.local.md
+STUDY.local.md
