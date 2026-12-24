@@ -1,0 +1,27 @@
+# 開発用のMySQL。値は.envから読む
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?.envに設定してください}
+      MYSQL_DATABASE: ${DATABASE_NAME:?.envに設定してください}
+      MYSQL_USER: ${DATABASE_USER:?.envに設定してください}
+      MYSQL_PASSWORD: ${DATABASE_PASSWORD:?.envに設定してください}
+    ports:
+      # 127.0.0.1を付けて、このパソコンの中からだけつながるようにする
+      - "127.0.0.1:${DATABASE_PORT:-3306}:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db-data:
