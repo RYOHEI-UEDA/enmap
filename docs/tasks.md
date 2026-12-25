@@ -15,9 +15,9 @@
 - [x] 7 MySQLとPrismaをつなぎ、最初のマイグレーションを作る（開発用のMySQLはDockerで動かす。マイグレーションはGitで管理）
 - [x] 8 `.env`で環境変数を管理する（ローカルと本番で値を分ける。値を空にした`.env.example`だけをGitに入れる）
 - [x] 9 EC2に空のアプリをデプロイし、IPアドレスで表示する
-- [ ] 11 CI：GitHub Actionsで、Push時とマージ時にlintとテストを動かす（先にVitestで小さな単体テストを1つ作る）
+- [x] 11 CI：GitHub Actionsで、Push時とマージ時にlintとテストを動かす（先にVitestで小さな単体テストを1つ作る）
   - [x] Vitestを入れ、小さな単体テストを1つ作る
-  - [ ] GitHub Actionsで、lintとテストを自動で動かす
+  - [x] GitHub Actionsで、lintとテストを自動で動かす
 - [ ] 12 CD：releaseブランチにマージしたら自動でデプロイする
 
 ## 認証
