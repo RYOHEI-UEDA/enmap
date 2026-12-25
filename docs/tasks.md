@@ -14,7 +14,7 @@
   - Controller：リクエストを受け取り、結果を返す。Service：処理の中身。Repository：データベースとのやりとり
 - [x] 6 ESLint＋Prettierを入れる（ESLintは導入済み。Prettierを足し、2つがぶつからないようにする）
 - [x] 7 MySQLとPrismaをつなぎ、最初のマイグレーションを作る（開発用のMySQLはDockerで動かす。マイグレーションはGitで管理）
-- [ ] 8 `.env`で環境変数を管理する（ローカルと本番で値を分ける。値を空にした`.env.example`だけをGitに入れる）
+- [x] 8 `.env`で環境変数を管理する（ローカルと本番で値を分ける。値を空にした`.env.example`だけをGitに入れる）
 - [ ] 9 EC2に空のアプリをデプロイし、IPアドレスで表示する
 - [ ] 10 独自ドメインとHTTPSを設定する
 - [ ] 11 CI：GitHub Actionsで、Push時とマージ時にlintとテストを動かす（先にVitestで小さな単体テストを1つ作る）
