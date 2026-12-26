@@ -3,9 +3,10 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 
+import { FieldError } from "@/components/auth/field-error";
+import { PasswordInput } from "@/components/auth/password-input";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -24,7 +25,6 @@ const FAILED_MESSAGE =
 
 export function SignupForm() {
   const router = useRouter();
-  const [showPassword, setShowPassword] = useState(false);
   const {
     register,
     handleSubmit,
@@ -95,31 +95,13 @@ export function SignupForm() {
 
           <div className="flex flex-col gap-2">
             <Label htmlFor="password">パスワード（8文字以上）</Label>
-            <div className="relative">
-              <Input
-                id="password"
-                type={showPassword ? "text" : "password"}
-                autoComplete="new-password"
-                aria-invalid={!!errors.password}
-                aria-describedby={
-                  errors.password ? "password-error" : undefined
-                }
-                className="pr-16"
-                {...register("password")}
-              />
-              <Button
-                type="button"
-                variant="ghost"
-                size="xs"
-                className="absolute top-1.5 right-1.5"
-                aria-label={
-                  showPassword ? "パスワードを隠す" : "パスワードを表示"
-                }
-                onClick={() => setShowPassword((shown) => !shown)}
-              >
-                {showPassword ? "隠す" : "表示"}
-              </Button>
-            </div>
+            <PasswordInput
+              id="password"
+              autoComplete="new-password"
+              aria-invalid={!!errors.password}
+              aria-describedby={errors.password ? "password-error" : undefined}
+              {...register("password")}
+            />
             <FieldError
               id="password-error"
               message={errors.password?.message}
@@ -150,14 +132,5 @@ export function SignupForm() {
         </p>
       </CardFooter>
     </Card>
-  );
-}
-
-function FieldError({ id, message }: { id: string; message?: string }) {
-  if (!message) return null;
-  return (
-    <p id={id} role="alert" className="text-sm text-destructive">
-      {message}
-    </p>
   );
 }

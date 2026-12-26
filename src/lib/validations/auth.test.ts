@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { signUpSchema, userNameSchema } from "@/lib/validations/auth";
+import {
+  signInSchema,
+  signUpSchema,
+  userNameSchema,
+} from "@/lib/validations/auth";
 
 describe("signUpSchema", () => {
   const valid = {
@@ -45,5 +49,19 @@ describe("userNameSchema", () => {
     ["値がない", undefined],
   ])("%sは断る", (_label, value) => {
     expect(userNameSchema.safeParse(value).success).toBe(false);
+  });
+});
+
+describe("signInSchema", () => {
+  it("短いパスワードでも、空でなければ通る", () => {
+    const input = { email: "sample@example.com", password: "a" };
+    expect(signInSchema.safeParse(input).success).toBe(true);
+  });
+
+  it.each([
+    ["空のパスワード", { email: "sample@example.com", password: "" }],
+    ["形が正しくないメール", { email: "sample", password: "a" }],
+  ])("%sは断る", (_label, input) => {
+    expect(signInSchema.safeParse(input).success).toBe(false);
   });
 });
