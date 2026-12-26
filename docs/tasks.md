@@ -18,7 +18,7 @@
 - [x] 11 CI：GitHub Actionsで、Push時とマージ時にlintとテストを動かす（先にVitestで小さな単体テストを1つ作る）
   - [x] Vitestを入れ、小さな単体テストを1つ作る
   - [x] GitHub Actionsで、lintとテストを自動で動かす
-- [ ] 12 CD：releaseブランチにマージしたら自動でデプロイする
+- [x] 12 CD：releaseブランチにマージしたら自動でデプロイする
 
 ## 認証
 
