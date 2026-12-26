@@ -1,0 +1,9 @@
+/** 入力欄の下に出すエラー。エラーがなければ何も出さない */
+export function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return (
+    <p id={id} role="alert" className="text-sm text-destructive">
+      {message}
+    </p>
+  );
+}

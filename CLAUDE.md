@@ -28,7 +28,7 @@
 - 画面：Tailwind CSS、shadcn/ui、Zustand、React Query、react-hook-form＋zod
 - API：Controller・Service・Repositoryの3層に分ける
 - データベース：MySQL、Prisma
-- 認証：Auth.js（メール＋パスワード、Googleログイン）
+- 認証：Better Auth（メール＋パスワード、Googleログイン）
 - テスト：Vitest、Playwright
 - ログ：winston
 - 公開：AWS EC2、GitHub Actions。releaseブランチへのマージで自動デプロイ
@@ -46,14 +46,14 @@
 
 | テーブル | 主な項目 |
 | --- | --- |
-| users | メール、パスワード（Googleだけの人は空）、最後にまとめてチェックを聞いた日、タイムゾーン |
+| users | 名前（Better Authで必須）、メール、最後にまとめてチェックを聞いた日、タイムゾーン |
 | people | 持ち主、名前、最後に会った日（必須）、日付の正確さ、お気に入り、自分かどうか、削除した日時 |
 | groups | 持ち主、グループ名、色 |
 | person_groups | 人、グループ（多対多の中間テーブル） |
 | relationships | 人A、人B、つながりの種類 |
 | relationship_types | 持ち主、種類名 |
 
-このほかに、Auth.jsが使うテーブルが加わる。
+このほかに、Better Authが使うテーブル（session：ログイン状態、account：ログイン方法、verification：確認用の一時的な値）が加わる。ハッシュ化したパスワードは、usersではなくaccountに持つ。
 
 - 会うたびの記録は持たず、「最後に会った日」だけを持つ。
 - つながりに向きはない。IDの小さい人を人Aにそろえ、同じ2人の組み合わせは`@@unique`で1つだけにする。自分自身とはつなげない。
