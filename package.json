@@ -9,7 +9,8 @@
     "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -17,6 +18,7 @@
     "@hugeicons/react": "^1.1.11",
     "@prisma/adapter-mariadb": "7.10.1",
     "@prisma/client": "7.10.1",
+    "better-auth": "^1.7.32",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "next": "16.5.3",
