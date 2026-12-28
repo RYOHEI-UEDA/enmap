@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 
 import { FieldError } from "@/components/auth/field-error";
+import { GoogleButton } from "@/components/auth/google-button";
 import { PasswordInput } from "@/components/auth/password-input";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,7 +24,7 @@ import { signInSchema, type SignInInput } from "@/lib/validations/auth";
 const FAILED_MESSAGE =
   "ログインできませんでした。時間をおいてもう一度お試しください";
 
-export function LoginForm() {
+export function LoginForm({ isGoogleEnabled }: { isGoogleEnabled: boolean }) {
   const router = useRouter();
   const {
     register,
@@ -109,6 +110,7 @@ export function LoginForm() {
             {isSubmitting || isSubmitSuccessful ? "ログイン中…" : "ログイン"}
           </Button>
         </form>
+        {isGoogleEnabled && <GoogleButton />}
       </CardContent>
       <CardFooter className="justify-center">
         <p className="text-muted-foreground">

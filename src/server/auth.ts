@@ -5,6 +5,12 @@ import { APIError, createAuthMiddleware } from "better-auth/api";
 import { userNameSchema } from "@/lib/validations/auth";
 import { prisma } from "@/server/db";
 
+const googleClientId = process.env.GOOGLE_CLIENT_ID;
+const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
+
+/** Googleログインの設定があるか。ない環境ではボタンを出さない */
+export const isGoogleEnabled = !!googleClientId && !!googleClientSecret;
+
 // Better Authは空の名前も受け付けるので、登録と変更の前に自分たちの決まりで調べる
 const checkUserName = createAuthMiddleware(async (ctx) => {
   const isSignUp = ctx.path === "/sign-up/email";
@@ -29,5 +35,16 @@ const checkUserName = createAuthMiddleware(async (ctx) => {
 export const auth = betterAuth({
   database: prismaAdapter(prisma, { provider: "mysql", transaction: true }),
   emailAndPassword: { enabled: true },
+  socialProviders:
+    googleClientId && googleClientSecret
+      ? {
+          google: {
+            clientId: googleClientId,
+            clientSecret: googleClientSecret,
+          },
+        }
+      : {},
+  // 同じメールの利用者がいても、Googleログインを自動でつなげない
+  account: { accountLinking: { disableImplicitLinking: true } },
   hooks: { before: checkUserName },
 });
