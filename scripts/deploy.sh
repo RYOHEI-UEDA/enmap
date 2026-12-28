@@ -6,6 +6,12 @@ set -euo pipefail
 cd /home/ubuntu/enmap
 npm ci
 npm run build
+
+# MySQLを動かし、準備ができるまで待つ
+sudo docker compose up -d --wait
+# まだ反映していないテーブルの変更を、データベースに反映する
+npx prisma migrate deploy
+
 sudo systemctl restart enmap
 
 # 動き始めるまで何度か試し、返事がなければ失敗にする

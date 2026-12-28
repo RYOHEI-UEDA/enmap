@@ -1,7 +1,9 @@
-# 開発用のMySQL。値は.envから読む
+# 開発用と本番用のMySQL。値は.envから読む
 services:
   db:
     image: mysql:8.4
+    # 自分で止めたとき以外は、パソコンやサーバーの起動時に自動で動かす
+    restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?.envに設定してください}
       MYSQL_DATABASE: ${DATABASE_NAME:?.envに設定してください}

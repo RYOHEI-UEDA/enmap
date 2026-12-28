@@ -8,17 +8,77 @@ datasource db {
   provider = "mysql"
 }
 
-/// 利用者
+/// 利用者。パスワードはaccountsに持つ
 model User {
   id            String    @id @default(cuid())
+  name          String
   email         String    @unique
-  /// ハッシュ化したパスワード。Googleログインだけの人は空
-  passwordHash  String?
+  /// メールアドレスを本人のものと確認できたか
+  emailVerified Boolean   @default(false)
+  image         String?   @db.Text
   timezone      String    @default("Asia/Tokyo")
   /// 最後に「まとめてチェック」を聞いた日
   lastCheckedOn DateTime? @db.Date
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
+  sessions Session[]
+  accounts Account[]
+
   @@map("users")
+}
+
+/// ログイン状態（Better Authが使う）
+model Session {
+  id        String   @id
+  userId    String
+  /// Cookieの値と照らし合わせる、ログインごとの値
+  token     String   @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?  @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+/// ログイン方法（Better Authが使う）。1人がパスワードとGoogleなど、複数を持てる
+model Account {
+  id                    String    @id
+  userId                String
+  accountId             String
+  /// パスワードならcredential、Googleならgoogle
+  providerId            String
+  /// ハッシュ化したパスワード。Googleログインでは空
+  password              String?   @db.Text
+  accessToken           String?   @db.Text
+  refreshToken          String?   @db.Text
+  idToken               String?   @db.Text
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?   @db.Text
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("accounts")
+}
+
+/// 確認用の一時的な値（Better Authが使う）
+model Verification {
+  id         String   @id
+  identifier String
+  value      String   @db.Text
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verifications")
 }
