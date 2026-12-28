@@ -24,7 +24,16 @@ import { signInSchema, type SignInInput } from "@/lib/validations/auth";
 const FAILED_MESSAGE =
   "ログインできませんでした。時間をおいてもう一度お試しください";
 
-export function LoginForm({ isGoogleEnabled }: { isGoogleEnabled: boolean }) {
+type LoginFormProps = {
+  isGoogleEnabled: boolean;
+  /** Googleログインに失敗して戻ってきたときの案内 */
+  googleErrorMessage?: string;
+};
+
+export function LoginForm({
+  isGoogleEnabled,
+  googleErrorMessage,
+}: LoginFormProps) {
   const router = useRouter();
   const {
     register,
@@ -64,7 +73,8 @@ export function LoginForm({ isGoogleEnabled }: { isGoogleEnabled: boolean }) {
           <h1>ログイン</h1>
         </CardTitle>
       </CardHeader>
-      <CardContent>
+      <CardContent className="flex flex-col gap-5">
+        <FieldError id="google-login-error" message={googleErrorMessage} />
         {/* noValidate：ブラウザのチェックを止め、エラーの出し方をそろえる */}
         <form
           noValidate

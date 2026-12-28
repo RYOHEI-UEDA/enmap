@@ -62,7 +62,7 @@ export function SignupForm({ isGoogleEnabled }: { isGoogleEnabled: boolean }) {
           <h1>新規登録</h1>
         </CardTitle>
       </CardHeader>
-      <CardContent>
+      <CardContent className="flex flex-col gap-5">
         {/* noValidate：ブラウザのチェックを止め、エラーの出し方をそろえる */}
         <form
           noValidate
