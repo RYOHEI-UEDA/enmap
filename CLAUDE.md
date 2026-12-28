@@ -31,7 +31,7 @@
 - 認証：Better Auth（メール＋パスワード、Googleログイン）
 - テスト：Vitest、Playwright
 - ログ：winston
-- 公開：AWS EC2、GitHub Actions。releaseブランチへのマージで自動デプロイ
+- 公開：AWS EC2、GitHub Actions。releaseブランチへのマージで自動デプロイ（手順はSkillの`release`）
 
 ## 守ること
 
@@ -40,7 +40,7 @@
 - APIでは、操作する人・グループ・線がログイン中のユーザーのものかを毎回確かめる。
 - 入力のチェックは画面とAPIの両方でする。APIは不正な入力に400エラーを返す。
 - パスワードはハッシュ化して保存する。
-- 作業は機能ごとにブランチを作り、Pull Requestでマージする。本文には「概要・変更内容・動作確認」を書く。
+- 作業は機能ごとにブランチを作り、Pull Requestでマージする。文章はSkillの`create-pr`で作る。
 
 ## データ設計（名前は案）
 
