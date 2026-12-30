@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { APIError, createAuthMiddleware } from "better-auth/api";
+import { nextCookies } from "better-auth/next-js";
 
 import { userNameSchema } from "@/lib/validations/auth";
 import { prisma } from "@/server/db";
@@ -52,4 +53,7 @@ export const auth = betterAuth({
   databaseHooks: {
     user: { create: { after: (user) => createSelf(user.id) } },
   },
+  // APIでログインを確かめたとき、延びた期限をブラウザのCookieにも渡す。
+  // ほかのプラグインを足すときも、いちばん最後に置く
+  plugins: [nextCookies()],
 });
