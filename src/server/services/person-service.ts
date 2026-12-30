@@ -1,5 +1,8 @@
 import { getToday } from "@/lib/today";
-import { createPerson } from "@/server/repositories/person-repository";
+import {
+  createPerson,
+  findPeopleByUserId,
+} from "@/server/repositories/person-repository";
 import { getUserById } from "@/server/repositories/user-repository";
 
 /** 利用者自身を、相関図の「自分」として登録する */
@@ -13,4 +16,9 @@ export async function createSelf(userId: string): Promise<void> {
     lastMetOn: new Date(getToday(user.timezone)),
     isSelf: true,
   });
+}
+
+/** その利用者が登録した人の一覧（自分も含む） */
+export function listPeople(userId: string) {
+  return findPeopleByUserId(userId);
 }
