@@ -24,8 +24,40 @@ model User {
 
   sessions Session[]
   accounts Account[]
+  people   Person[]
 
   @@map("users")
+}
+
+/// 最後に会った日の正確さ
+enum DatePrecision {
+  DAY
+  /// 旬（上旬・中旬・下旬）
+  TEN_DAYS
+  MONTH
+  YEAR
+}
+
+/// 相関図に出る人。利用者自身も1人として入れる
+model Person {
+  id               String        @id @default(cuid())
+  /// 持ち主
+  userId           String
+  name             String
+  /// 最後に会った日。自分の行には登録した日を入れ、計算には使わない
+  lastMetOn        DateTime      @db.Date
+  lastMetPrecision DatePrecision @default(DAY)
+  isFavorite       Boolean       @default(false)
+  isSelf           Boolean       @default(false)
+  /// 削除した日時。空なら削除していない
+  deletedAt        DateTime?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("people")
 }
 
 /// ログイン状態（Better Authが使う）
