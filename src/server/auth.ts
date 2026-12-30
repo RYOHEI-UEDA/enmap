@@ -4,6 +4,7 @@ import { APIError, createAuthMiddleware } from "better-auth/api";
 
 import { userNameSchema } from "@/lib/validations/auth";
 import { prisma } from "@/server/db";
+import { createSelf } from "@/server/services/person-service";
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
 const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
@@ -47,4 +48,8 @@ export const auth = betterAuth({
   // 同じメールの利用者がいても、Googleログインを自動でつなげない
   account: { accountLinking: { disableImplicitLinking: true } },
   hooks: { before: checkUserName },
+  // メールでもGoogleでも、利用者が作られた直後に「自分」を人として登録する
+  databaseHooks: {
+    user: { create: { after: (user) => createSelf(user.id) } },
+  },
 });
