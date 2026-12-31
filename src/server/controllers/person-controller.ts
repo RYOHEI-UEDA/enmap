@@ -3,7 +3,7 @@ import { listPeople } from "@/server/services/person-service";
 
 /** ログイン中の利用者が登録した人の一覧を返す */
 export async function getPeople(request: Request) {
-  const user = await getCurrentUser(request);
+  const user = await getCurrentUser(request.headers);
   if (!user) {
     return Response.json({ message: "ログインしてください" }, { status: 401 });
   }
