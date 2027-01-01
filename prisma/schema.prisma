@@ -25,6 +25,7 @@ model User {
   sessions Session[]
   accounts Account[]
   people   Person[]
+  groups   Group[]
 
   @@map("users")
 }
@@ -58,6 +59,32 @@ model Person {
 
   @@index([userId])
   @@map("people")
+}
+
+/// グループの色。実際の色は画面側で、テーマごとに決める
+enum GroupColor {
+  PINK
+  YELLOW
+  GREEN
+  TEAL
+  BLUE
+  PURPLE
+}
+
+/// 人の分類（家族、友人など）。1人の利用者が同じ名前を複数作ってもよい
+model Group {
+  id        String     @id @default(cuid())
+  /// 持ち主
+  userId    String
+  name      String
+  color     GroupColor
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("groups")
 }
 
 /// ログイン状態（Better Authが使う）
