@@ -10,6 +10,8 @@ import {
   updatePerson,
 } from "@/server/services/person-service";
 
+const INVALID_GROUP_MESSAGE = "グループを正しく選んでください";
+
 /** ログイン中の利用者が登録した人の一覧を返す */
 export async function getPeople(request: Request) {
   const user = await getCurrentUser(request.headers);
@@ -38,7 +40,11 @@ export async function postPerson(request: Request) {
     );
   }
 
-  return Response.json(await addPerson(user.id, result.data), { status: 201 });
+  const person = await addPerson(user.id, result.data);
+  if (!person) {
+    return Response.json({ message: INVALID_GROUP_MESSAGE }, { status: 400 });
+  }
+  return Response.json(person, { status: 201 });
 }
 
 /** ログイン中の利用者の人を1人編集する */
@@ -67,6 +73,8 @@ export async function patchPerson(request: Request, id: string) {
         { message: "「自分」は名前だけ変更できます" },
         { status: 400 },
       );
+    case "invalidGroup":
+      return Response.json({ message: INVALID_GROUP_MESSAGE }, { status: 400 });
     case "updated":
       return Response.json(result.person);
   }

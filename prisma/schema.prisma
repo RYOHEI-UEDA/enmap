@@ -57,6 +57,8 @@ model Person {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  groups PersonGroup[]
+
   @@index([userId])
   @@map("people")
 }
@@ -83,8 +85,23 @@ model Group {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
+  people PersonGroup[]
+
   @@index([userId])
   @@map("groups")
+}
+
+/// だれが、どのグループに入っているか
+model PersonGroup {
+  personId String
+  groupId  String
+
+  person Person @relation(fields: [personId], references: [id], onDelete: Cascade)
+  group  Group  @relation(fields: [groupId], references: [id], onDelete: Cascade)
+
+  @@id([personId, groupId])
+  @@index([groupId])
+  @@map("person_groups")
 }
 
 /// ログイン状態（Better Authが使う）

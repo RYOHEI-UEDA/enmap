@@ -57,6 +57,7 @@ describe("postPerson", () => {
     lastMetOn: "2026-12-31",
     lastMetPrecision: "DAY" as const,
     isFavorite: true,
+    groupIds: ["group-1"],
   };
 
   const createRequest = (body: string) =>
@@ -81,6 +82,15 @@ describe("postPerson", () => {
 
     expect(response.status).toBe(400);
     expect(addPerson).not.toHaveBeenCalled();
+  });
+
+  it("グループが正しくなければ400を返す", async () => {
+    vi.mocked(getCurrentUser).mockResolvedValue({ id: "me" } as CurrentUser);
+    vi.mocked(addPerson).mockResolvedValue(null);
+
+    const response = await postPerson(createRequest(JSON.stringify(input)));
+
+    expect(response.status).toBe(400);
   });
 
   it("別の持ち主や「自分」の印を送られても無視し、201を返す", async () => {
@@ -135,6 +145,7 @@ describe("patchPerson", () => {
   it.each([
     ["notFound", 404],
     ["selfNameOnly", 400],
+    ["invalidGroup", 400],
   ] as const)("結果が%sなら%iを返す", async (status, code) => {
     vi.mocked(getCurrentUser).mockResolvedValue({ id: "me" } as CurrentUser);
     vi.mocked(updatePerson).mockResolvedValue({ status });
@@ -158,6 +169,7 @@ describe("patchPerson", () => {
         lastMetPrecision: "DAY",
         isFavorite: false,
         isSelf: false,
+        groupIds: [],
       },
     });
 

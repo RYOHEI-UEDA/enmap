@@ -12,11 +12,17 @@ describe("createPersonSchema", () => {
     lastMetPrecision: "DAY",
   };
 
-  it("お気に入りを送らなければfalseにする", () => {
+  it("お気に入りとグループを送らなければ、falseと空にする", () => {
     expect(createPersonSchema.parse(valid)).toEqual({
       ...valid,
       isFavorite: false,
+      groupIds: [],
     });
+  });
+
+  it("同じグループの番号は、1つにまとめる", () => {
+    const input = { ...valid, groupIds: ["a", "b", "a"] };
+    expect(createPersonSchema.parse(input).groupIds).toEqual(["a", "b"]);
   });
 
   it("決まりにない項目は取り除く", () => {
@@ -37,6 +43,7 @@ describe("createPersonSchema", () => {
     ["実際にない日付", { lastMetOn: "2026-02-30" }],
     ["決まりにない正確さ", { lastMetPrecision: "WEEK" }],
     ["文字のお気に入り", { isFavorite: "true" }],
+    ["一覧でないグループ", { groupIds: "a" }],
   ])("%sは断る", (_label, change) => {
     expect(createPersonSchema.safeParse({ ...valid, ...change }).success).toBe(
       false,
@@ -45,7 +52,7 @@ describe("createPersonSchema", () => {
 });
 
 describe("updatePersonSchema", () => {
-  it("送られた項目だけを残し、お気に入りを勝手に足さない", () => {
+  it("送られた項目だけを残し、お気に入りやグループを勝手に足さない", () => {
     expect(updatePersonSchema.parse({ name: "新しい名前" })).toEqual({
       name: "新しい名前",
     });
@@ -53,6 +60,7 @@ describe("updatePersonSchema", () => {
 
   it.each([
     ["お気に入りだけ", { isFavorite: true }],
+    ["空のグループ", { groupIds: [] }],
     ["日付と正確さ", { lastMetOn: "2026-12-01", lastMetPrecision: "MONTH" }],
   ])("%sは通る", (_label, input) => {
     expect(updatePersonSchema.safeParse(input).success).toBe(true);
