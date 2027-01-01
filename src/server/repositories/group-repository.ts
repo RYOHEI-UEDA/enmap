@@ -30,6 +30,11 @@ export function findGroupById(id: string, userId: string) {
   });
 }
 
+/** 渡された番号のうち、その利用者が持ち主のグループの数を数える */
+export function countGroupsByIds(ids: string[], userId: string) {
+  return prisma.group.count({ where: { id: { in: ids }, userId } });
+}
+
 /** 番号と持ち主の両方が合うグループの、渡された項目だけを書き換える */
 export function updateGroupById(
   id: string,

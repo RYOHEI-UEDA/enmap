@@ -3,6 +3,7 @@ import type {
   CreatePersonInput,
   UpdatePersonInput,
 } from "@/lib/validations/person";
+import { countGroupsByIds } from "@/server/repositories/group-repository";
 import {
   createPerson,
   findPeopleByUserId,
@@ -29,13 +30,21 @@ export function listPeople(userId: string) {
   return findPeopleByUserId(userId);
 }
 
-/** その利用者を持ち主として、人を1人登録する */
-export function addPerson(userId: string, input: CreatePersonInput) {
-  return createPerson({
-    ...input,
-    userId,
-    lastMetOn: new Date(input.lastMetOn),
-  });
+/** すべてがその利用者のグループか。他人のものや、ないものが混ざっていればfalse */
+async function ownsAllGroups(userId: string, groupIds: string[]) {
+  if (groupIds.length === 0) return true;
+  return (await countGroupsByIds(groupIds, userId)) === groupIds.length;
+}
+
+/** その利用者を持ち主として、人を1人登録する。グループが正しくなければnull */
+export async function addPerson(userId: string, input: CreatePersonInput) {
+  const { groupIds, ...fields } = input;
+  if (!(await ownsAllGroups(userId, groupIds))) return null;
+
+  return createPerson(
+    { ...fields, userId, lastMetOn: new Date(fields.lastMetOn) },
+    groupIds,
+  );
 }
 
 /** その利用者の人を1人編集する。「自分」は名前だけ変えられる */
@@ -52,11 +61,21 @@ export async function updatePerson(
     return { status: "selfNameOnly" } as const;
   }
 
-  const updated = await updatePersonById(id, userId, {
-    ...input,
-    // 日付が送られていなければundefinedになり、Prismaは書き換えない
-    lastMetOn: input.lastMetOn ? new Date(input.lastMetOn) : undefined,
-  });
+  const { groupIds, ...fields } = input;
+  if (groupIds && !(await ownsAllGroups(userId, groupIds))) {
+    return { status: "invalidGroup" } as const;
+  }
+
+  const updated = await updatePersonById(
+    id,
+    userId,
+    {
+      ...fields,
+      // 日付が送られていなければundefinedになり、Prismaは書き換えない
+      lastMetOn: fields.lastMetOn ? new Date(fields.lastMetOn) : undefined,
+    },
+    groupIds,
+  );
   return { status: "updated", person: updated } as const;
 }
 

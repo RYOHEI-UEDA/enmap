@@ -10,13 +10,24 @@ const personFields = {
     "日付の正確さを正しく選んでください",
   ),
   isFavorite: z.boolean("お気に入りの値が正しくありません"),
+  // 同じ番号が2回あれば、1つにまとめる
+  groupIds: z
+    .array(
+      z.string("グループを正しく選んでください"),
+      "グループを正しく選んでください",
+    )
+    .transform((ids) => [...new Set(ids)]),
 };
 
 const INVALID_FORMAT_MESSAGE = "入力の形式が正しくありません";
 
 /** 人を登録するときの入力の決まり。画面とAPIの両方で使う */
 export const createPersonSchema = z.object(
-  { ...personFields, isFavorite: personFields.isFavorite.default(false) },
+  {
+    ...personFields,
+    isFavorite: personFields.isFavorite.default(false),
+    groupIds: personFields.groupIds.default([]),
+  },
   INVALID_FORMAT_MESSAGE,
 );
 
